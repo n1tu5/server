@@ -1,0 +1,62 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="js/cdn.min.js"></script>
+  </head>
+  <body class="flex flex-col h-screen">
+<header class="flex justify-between w-screen bg-gray-700 p-4 text-white">
+<nav>
+<a href="">Home</a>
+</nav>
+<div>
+<p>Categories Posts</p>
+</div>
+<ul class="flex gap-x-4">
+<li>Sign In</li>
+<li>Sign Up</li>
+<li>Edit</li>
+</ul>
+</header>
+<main class="flex-grow px-2">
+<div x-data="{ categories: [],
+message: '',}" x-init="fetch('http://ckbmicc-m1.prof.ru/api/categories')
+.then(response => response.json())
+.then(data => categories = data)
+"
+>
+<h1>Categories</h1>
+<template x-for="(category,index) in categories">
+<li class="grid grid-cols-[60px_1fr_auto_auto] gap-x-2 hover:bg-gray-200" x-data="{
+is_visible: false
+}">
+<span x-text='index+1'></span>
+<span x-text='category.name'></span>
+<div>
+<button @click="is_visible = !is_visible" class="text-sm border rouded px-2 bg-green-500 text-white">Show</button>
+<ul x-show="is_visible" class="absolute bg-white">
+<li class="flex gap-x-2">
+<span>Created_at</span>
+<span x-text='category.created_at'></span>
+</li>
+</ul>
+</div>
+<button @click="fetch('http://ckbmicc-m1.prof.ru/api/categories/' +category.id,{
+method: 'DELETE',
+headers: {'Accept': 'application/json'}
+})
+.then(response => response.json())
+.then(data => message = data)
+console.log(message)" class="text-sm border rouded px-2 bg-red-500 text-white">Delete</button>
+
+</li>
+
+</template>
+</div> 
+
+</main>
+<footer>footer</footer>
+  </body>
+</html>
